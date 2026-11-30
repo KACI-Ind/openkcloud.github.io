@@ -56,6 +56,89 @@
       }
     ]
   },
+  "news-v020": {
+    "cat": "release",
+    "date": "2026.11.27",
+    "tag": "RELEASE",
+    "tagClass": "tag-release",
+    "version": "v0.2.0",
+    "title": "openKcloud v0.2.0 공식 릴리스",
+    "body": [
+      {
+        "type": "highlight",
+        "text": "🎉 openKcloud v0.2.0은 2차년도 통합 릴리스입니다. 지원 가속기를 5종으로 확대하고, 장치 분할·공유와 DRA 기반 할당, OpenStack 대시보드·Cyborg·Magnum 배포 구성 요소, 모니터링 API v2(미터링·장애 분석), 통합 관리 포털을 새로 제공합니다."
+      },
+      {
+        "type": "section",
+        "title": "주요 신기능"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<span><strong>kcloud-operator</strong> — Tenstorrent Blackhole 추가로 5종 가속기 지원, 장치 분할·공유(MIG·MPS·time-slicing·RNGD 파티션) 및 DRA 할당 지원</span>",
+          "<span><strong>kcloud-operator-images</strong> — 노드 에이전트, NVIDIA·FuriosaAI·Tenstorrent 드라이버 설치기, FuriosaAI RNGD exporter 이미지 공개</span>",
+          "<span><strong>kcloud-nova</strong> — Placement 기반 가속기 인식 스케줄러 Weigher(AcceleratorWeigher) 적용</span>",
+          "<span><strong>kcloud-horizon</strong> — Magnum·Octavia·Cyborg 대시보드 플러그인을 통합한 openKcloud용 Horizon 이미지 제공</span>",
+          "<span><strong>kcloud-cyborg-dashboard</strong> — 가속기 목록, Device Profile 관리, 가속기별 Resource Class·Trait 표시 지원</span>",
+          "<span><strong>kcloud-magnum-capi-helm</strong> — 클러스터 라벨로 kcloud-operator, NVIDIA GPU Operator, Node Feature Discovery 등 애드온 선택 설치 지원</span>",
+          "<span><strong>kcloud-genestack</strong> — Genestack 기반 OpenStack 배포에 Cyborg 설치 지원</span>",
+          "<span><strong>kcloud-openstack-helm</strong> — openKcloud용 Cyborg Helm 차트를 GHCR OCI로 배포</span>",
+          "<span><strong>kcloud-monitor</strong> — /api/v2 재구성으로 가속기·전력·스토리지·로그·알람 통합 조회, 미터링·비용 예측, 장애 분석 지원</span>",
+          "<span><strong>kcloud-cost-scheduler</strong> — 가속기 Model Fit·Headroom 기반 Placement Check 및 Catalog-aware Scoring 지원</span>",
+          "<span><strong>kcloud-infra-optimization</strong> — LLM Serving 성능 지표(TTFT·TPOT) 및 Token Metrics 지원</span>",
+          "<span><strong>kcloud-cost-optimizer</strong> — Scheduler Admission Webhook 연동 테스트 스크립트 지원</span>",
+          "<span><strong>kcloud-mnt</strong> — Keycloak(OIDC)·RBAC, IaaS/PaaS 자원 신청·관리, 인프라 모니터링을 제공하는 openKcloud Portal 공개</span>"
+        ]
+      },
+      {
+        "type": "section",
+        "title": "신규 저장소"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<span><strong>kcloud-svc</strong> — kcloud-operator-images, kcloud-horizon, kcloud-cyborg-dashboard, kcloud-magnum-ui, kcloud-magnum-capi-helm, kcloud-genestack, kcloud-openstack-helm</span>",
+          "<span><strong>kcloud-mnt</strong> — kcloud-mnt (openKcloud Portal)</span>"
+        ]
+      },
+      {
+        "type": "section",
+        "title": "Breaking Changes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<span><strong>kcloud-operator</strong> — 차트 이름 변경(npu-operator → kcloud-operator)으로 v0.1.5에서 직접 업그레이드 불가, 삭제 후 재설치 필요</span>",
+          "<span><strong>kcloud-monitor</strong> — /api/v1 종료 및 /api/v2 전환, 인증·내보내기 형식·환경 변수 변경</span>",
+          "<span><strong>kcloud-mnt</strong> — 소스 저장소를 openkcloud/kcloud-mnt로 이관</span>"
+        ]
+      },
+      {
+        "type": "section",
+        "title": "참고 사항"
+      },
+      {
+        "type": "p",
+        "text": "kcloud-mlperf(kcloud-llm)는 v0.2.0 릴리스 세트에서 제외되었습니다. kcloud-magnum-ui는 kcloud-horizon 이미지에 포함되어 배포되며, kcloud-cyborg, kcloud-requirements, kcloud-loci, kcloud-cost-estimator는 주요 기능 변경 없이 v0.2.0 태그가 부여되었습니다."
+      },
+      {
+        "type": "section",
+        "title": "시스템 요구 사항"
+      },
+      {
+        "type": "p",
+        "text": "Ubuntu 22.04 LTS · Kubernetes v1.31~1.34(kcloud-operator 0.8.x) 또는 v1.26~1.30(0.6.x) · OpenStack 2024.1 기반 구성 요소 · NVIDIA GPU, FuriosaAI Warboy·RNGD, Rebellions ATOM, Tenstorrent Blackhole · Prometheus(필수), Loki, PostgreSQL 연동 권장"
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "link",
+        "text": "⬇️ GitHub에서 다운로드",
+        "href": "https://github.com/openkcloud/openkcloud/releases"
+      }
+    ]
+  },
   "news-v015": {
     "cat": "release",
     "date": "2026.06.30",
@@ -276,8 +359,8 @@
       { "type": "section", "title": "반기별 목표" },
       { "type": "roadmap", "phases": [
         { "title": "Q1 2025 — v0.1.0 공식 릴리스 및 커뮤니티 출범", "label": "완료", "cls": "done", "pct": 100 },
-        { "title": "Q2 2026 — v0.1.5 이기종 자원 활용/할당, AI반도체 모니터링, 사용자 포털, AI SW 개발환경, 플랫폼 운용 비용 최적화", "label": "진행 중", "cls": "ongoing", "pct": 30 },
-        { "title": "Q3 2026 — v0.2.0 AI반도체 멀티클러스터 & 오케스트레이션 연동, AI반도체 옵저버빌리티, 스케줄링", "label": "계획", "cls": "plan", "pct": 0 },
+        { "title": "Q2 2026 — v0.1.5 이기종 자원 활용/할당, AI반도체 모니터링, 사용자 포털, AI SW 개발환경, 플랫폼 운용 비용 최적화", "label": "완료", "cls": "done", "pct": 100 },
+        { "title": "Q3 2026 — v0.2.0 AI반도체 멀티클러스터 & 오케스트레이션 연동, AI반도체 옵저버빌리티, 스케줄링", "label": "완료", "cls": "done", "pct": 100 },
         { "title": "Q4 2027 — v0.2.5 정식 버전 출시", "label": "계획", "cls": "plan", "pct": 0 },
         { "title": "Q5 2027 — v0.3.0 정식 버전 출시", "label": "계획", "cls": "plan", "pct": 0 }
       ]},
@@ -480,6 +563,159 @@
         "type": "image",
         "src": "images/devday2026.png",
         "alt": "openKcloud DevDay 2026"
+      }
+    ]
+  },
+  "news-k-cloud-tech-day-2026": {
+    "cat": "blog",
+    "date": "2026.11.04",
+    "tag": "공지",
+    "tagClass": "tag-blog",
+    "title": "K-클라우드 Tech Day 2026 참석",
+    "body": [
+      {
+        "type": "highlight",
+        "text": "🎉 ‘AI반도체를 활용한 K-클라우드 기술개발 사업’의 주관·참여기관과 관계자들이 참석한 가운데, 국산 AI반도체 기반 데이터센터 구축을 위한 기술개발 현황을 공유하는 행사에 참석했습니다."
+      },
+      { "type": "section", "title": "행사 개요" },
+      { "type": "ul", "items": [
+        "행사명 - K-클라우드 Tech Day 2026",
+        "일&nbsp&nbsp&nbsp시 — 2026년 10월 27일(화) 15:00 ~ 19:30",
+        "장&nbsp&nbsp&nbsp소 — 서울 AI허브 4층 라운지",
+        "대&nbsp&nbsp&nbsp상 — AI반도체를 활용한 K-클라우드 기술개발 사업 주관·참여기관 및 관계자(IITP, ETRI, 하이퍼엑셀, 리벨리온, 모레, 애니브릿지 등)"
+      ]},
+      {
+        "type": "image",
+        "src": "images/20261027-k-cloud tech day_group.png",
+        "alt": "K-클라우드 Tech Day 2026 참석자 단체 사진"
+      },
+      { "type": "section", "title": "발표 프로그램" },
+      { "type": "ul", "items": [
+        "<strong>개회사 · 축사</strong> — 김주영 대표 · IITP 오윤제 PM",
+        "<strong>주관기관 발표 1. 하이퍼엑셀</strong> — 김주영 대표",
+        "<strong>주관기관 발표 2. 리벨리온</strong> — 김태수 CTO",
+        "<strong>주관기관 발표 3. 모레</strong> — 조강원 대표",
+        "<strong>주관기관 발표 4. 한국전자통신연구원(ETRI)</strong> — 최현화 책임",
+        "<strong>기업초청특강 애니브릿지</strong> — 박종세 대표"
+      ]},
+      {
+        "type": "image",
+        "src": "images/20261027-k-cloud tech day_PT2.JPG",
+        "alt": "K-클라우드 Tech Dayt 2026 발표 현장"
+      }
+    ]
+  },
+    "news-openKcloud-DevDay-2026-pt": {
+    "cat": "blog",
+    "date": "2026.11.30",
+    "tag": "공지",
+    "tagClass": "tag-blog",
+    "title": "openKcloud DevDay 2026 발표자료 및 영상 공개",
+    "body": [
+      {
+        "type": "highlight",
+        "text": "🎉 openKcloud 제3차 컨퍼런스인 openKcloud DevDay 2026에 대한 많은 관심과 성원에 감사드립니다."
+      },
+      {
+        "type": "p",
+        "text": "`26년도 11월 10일에 개최하였던 openKcloud 커뮤니티 제3차 컨퍼런스인 '모두를 위한 AI, 관측에서 서비스까지 AI로 연결되는 클라우드' 행사에 많은 분들이 참여해 주셔서 감사합니다."
+      },
+      {
+        "type": "p",
+        "text": "이번 openKcloud DevDay 2026에서는 국산 AI 반도체와 클라우드 소프트웨어를 연계한 openKcloud 플랫폼의 개발 성과와 주요 기술 동향을 공유했습니다. 과제 참여기관과 산·학·연 전문가, 개발자들이 플랫폼의 현장 활용 가능성을 살펴보고, 산업계와 수요기관의 의견을 바탕으로 향후 기술 고도화와 활용 확대 방향을 논의하는 자리였습니다. 함께해 주신 모든 분께 감사드리며, 앞으로도 openKcloud에 지속적인 관심과 참여를 부탁드립니다."
+      },
+      {
+        "type": "spacer"
+      },     
+      {
+        "type": "section",
+        "title": "openKcloud 커뮤니티 제3차 컨퍼런스 프로그램 및 발표자료"
+      },
+      {
+      "type": "table",
+      "headers": ["세션 제목", "발표자", "발표 자료", "발표 영상"],
+      "rows": [
+        {
+          "type": "section",
+          "text": "1부 | Trend Session"
+        },
+        [
+          "AI DC를 위한 클라우드 서비스의 전환",
+          "ETRI / 최현화 기술총괄",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/1. AI DC를 위한 클라우드 서비스의 전환.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/YG8XHrbzW1k" }
+        ],
+        [
+          "AI 시대 전환을 주도하는 모빌린트의 기술력",
+          "모빌린트 / 박주현 이사",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/2. AI 시대 전환을 주도하는 모빌린트의 기술력.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/4PiDcyyMn-4" }
+        ],
+        {
+          "type": "section",
+          "text": "2부 | Tech Session"
+        },
+        [
+          "옵저버빌리티, 개념에서 구현으로: 이기종 AI반도체 관측 스택 만들기",
+          "이노그리드 / 김바울 수석",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/3. 옵저버빌리티, 개념에서 구현으로 이기종 AI반도체 관측 스택 만들기.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/YDMFcakt4PA" }
+        ],
+        [
+          "판단에서 배치까지: AI워크로드 운영 최적화 K8S 스케줄링",
+          "KETI / 이건희 연구원",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/4. 판단에서 배치까지 AI워크로드 운영 최적화 K8S 스케줄링.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/a95hCK4LqxU" }
+        ],
+        [
+          "이기종 AI반도체 지원 OpenStack 기반 K8s 추론 클러스터",
+          "ETRI / 김수영 책임",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/5. 이기종 AI반도체 지원 OpenStack 기반 K8s 추론 클러스터.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/qyPI7BqSaE4" }
+        ],
+        [
+          "AI반도체 환경을 위한 클라우드 통합관리",
+          "오케스트로 AGI / 윤호영 이사",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/6. AI반도체 환경을 위한 클라우드 통합관리.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/LPaihVlZIIk" }
+        ],
+        [
+          "자연어 기반 클라우드 자원 할당",
+          "ETRI / 심정우 연구원",
+          { "text": "GitHub", "href": "https://github.com/openkcloud/openkcloud.github.io/blob/main/presentations/2026/7. 자연어 기반 클라우드 자원 할당.pdf" },
+          { "text": "YouTube", "href": "https://youtu.be/ikQkhfV9CLA" }
+        ]      
+      ]
+    },
+    {
+      "type": "image",
+      "src": "images/20261110_devday pt1.jpg",
+      "alt": "openKcloud DevDay 2025"
+    }
+   ]
+  },
+  "news-KACI-AI-Cloud-SC-11th": {
+    "cat": "blog",
+    "date": "2026.11.30",
+    "tag": "공지",
+    "tagClass": "tag-blog",
+    "title": "KACI AI-Cloud 분과위원회에서 과제 소개",
+    "body": [
+      {
+        "type": "highlight",
+        "text": "🎉 ‘한국인공지능클라우드산업협회(KACI)에서 운영하는 C.C.A(Connect Cloud Alliance) 산하 AI-Cloud 분과위원회 제11차 회의에 참석하여 KACI 회원사를 대상으로 openKcloud 프로젝트를 소개했습니다."
+      },
+      { "type": "section", "title": "행사 개요" },
+      { "type": "ul", "items": [
+        "행사명 - 제11회 AI-Cloud 분과위원회",
+        "일&nbsp&nbsp&nbsp시 — 2026년 11월 24일(화) 15:30 ~ 17:30",
+        "장&nbsp&nbsp&nbsp소 — 클루커스 B1층 회의실",
+        "대&nbsp&nbsp&nbsp상 — AI-Cloud 분과위원회 위원 및 협회 관계자 등"
+      ]},
+      {
+        "type": "image",
+        "src": "images/20261124_AI Cloud SC_2.jpeg",
+        "alt": "AI-Cloud 분과위원회 발표 사진"
       }
     ]
   }
